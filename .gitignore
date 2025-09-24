@@ -1,0 +1,19 @@
+# Node.js
+frontend-react/node_modules/
+frontend-react/dist/
+frontend-react/.env
+
+# Laravel
+backend-laravel/vendor/
+backend-laravel/node_modules/
+backend-laravel/.env
+backend-laravel/storage/*.key
+
+# Logs
+*.log
+npm-debug.log
+yarn-error.log
+
+# Mac / Windows
+.DS_Store
+Thumbs.db
