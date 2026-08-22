@@ -9,6 +9,16 @@ backend-laravel/node_modules/
 backend-laravel/.env
 backend-laravel/storage/*.key
 
+# Docker Compose (secrets réels : APP_KEY, mots de passe DB — voir .env.example)
+.env
+.env.local
+
+# Certificats TLS de développement local (générés via docker/ssl/generate-dev-cert.sh,
+# jamais commités — voir README section Sécurité)
+docker/ssl/*.key
+docker/ssl/*.crt
+docker/ssl/*.pem
+
 # Logs
 *.log
 npm-debug.log

@@ -14,17 +14,17 @@ services:
       - ./backend-laravel/vendor:/var/www/html/vendor
       - ./backend-laravel/storage:/var/www/html/storage
     environment:
-      APP_NAME: "Portail des Savoirs"
+      APP_NAME: "${APP_NAME:-Gestion des attestations}"
       APP_ENV: local
-      APP_KEY: [REDACTED-APP-KEY]
+      APP_KEY: "${APP_KEY:?Générez une clé avec: php artisan key:generate --show, puis renseignez-la dans .env (voir .env.example)}"
       APP_DEBUG: "true"
       APP_URL: http://localhost:3000
       DB_CONNECTION: mysql
       DB_HOST: db
       DB_PORT: 3306
-      DB_DATABASE: laravel_db
-      DB_USERNAME: root
-      DB_PASSWORD: [REDACTED-DB-PASSWORD]
+      DB_DATABASE: "${DB_DATABASE:-laravel_db}"
+      DB_USERNAME: "${DB_USERNAME:-root}"
+      DB_PASSWORD: "${DB_PASSWORD:?Définissez un mot de passe dans .env (voir .env.example)}"
       SESSION_DRIVER: cookie
       SESSION_LIFETIME: 120
       SANCTUM_STATEFUL_DOMAINS: localhost:3000
@@ -32,7 +32,7 @@ services:
       QUEUE_CONNECTION: sync
       MAIL_MAILER: log
       MAIL_FROM_ADDRESS: hello@example.com
-      MAIL_FROM_NAME: "Portail des Savoirs"
+      MAIL_FROM_NAME: "${APP_NAME:-Gestion des attestations}"
       VITE_API_BASE_URL: /api
     ports:
       - "8000:8000"
@@ -68,14 +68,14 @@ services:
     container_name: mysql-db
     restart: unless-stopped
     environment:
-      MYSQL_ROOT_PASSWORD: [REDACTED-DB-PASSWORD]
-      MYSQL_DATABASE: laravel_db
+      MYSQL_ROOT_PASSWORD: "${DB_PASSWORD:?Définissez un mot de passe dans .env (voir .env.example)}"
+      MYSQL_DATABASE: "${DB_DATABASE:-laravel_db}"
     ports:
       - "3307:3306"
     volumes:
       - db_data:/var/lib/mysql
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p[REDACTED-DB-PASSWORD]"]
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p${DB_PASSWORD}"]
       interval: 5s
       timeout: 5s
       retries: 10
